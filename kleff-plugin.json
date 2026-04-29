@@ -1,0 +1,32 @@
+{
+  "id": "alertmanager-alerting",
+  "name": "Alertmanager",
+  "type": "observability",
+  "tier": 1,
+  "description": "Prometheus Alertmanager — routes, deduplicates, and silences alerts from Prometheus-compatible sources.",
+  "longDescription": "Deploys the official Prometheus Alertmanager. Receives alerts from Alloy or Prometheus-compatible collectors and routes them to configured receivers (Slack, PagerDuty, email, webhooks).\n\nAccess the Alertmanager UI at http://localhost:9093.",
+  "tags": ["observability", "alerting", "prometheus", "alertmanager"],
+  "capabilities": ["monitoring.alerting"],
+  "author": "Kleff",
+  "repo": "https://github.com/prometheus/alertmanager",
+  "image": "ghcr.io/kleffio/alertmanager-alerting",
+  "version": "local",
+  "license": "Apache-2.0",
+  "verified": true,
+  "ports": [
+    { "container": 9093, "host": 9093, "protocol": "tcp" }
+  ],
+  "volumes": [
+    { "name": "kleff-alertmanager-data", "target": "/alertmanager" }
+  ],
+  "config": [
+    {
+      "key": "KLEFF_PLATFORM_URL",
+      "label": "Platform URL",
+      "description": "Internal URL of the Kleff platform API. Auto-injected by the platform — only override if Alertmanager is not on the same Docker network.",
+      "type": "url",
+      "required": false,
+      "advanced": true
+    }
+  ]
+}
