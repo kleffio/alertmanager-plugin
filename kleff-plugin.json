@@ -10,7 +10,7 @@
   "author": "Kleff",
   "repo": "https://github.com/prometheus/alertmanager",
   "image": "ghcr.io/kleffio/alertmanager-alerting",
-  "version": "local",
+  "version": "0.1.0",
   "license": "Apache-2.0",
   "verified": true,
   "ports": [
